@@ -1,0 +1,44 @@
+/**
+ * CSS files with the .module.css suffix will be treated as CSS modules
+ * and scoped locally.
+ */
+
+.heroBanner {
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+@media screen and (max-width: 996px) {
+  .heroBanner {
+    padding: 2rem;
+  }
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chatbotSection {
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+  padding: 2rem;
+  background-color: var(--ifm-background-color);
+  border-radius: var(--ifm-border-radius);
+  box-shadow: var(--ifm-shadow-md);
+  text-align: center;
+}
+
+.chatbotSection h2 {
+  margin-bottom: 2rem;
+  color: var(--ifm-color-primary-darkest);
+}
+
+/* Adjustments for dark mode */
+[data-theme='dark'] .chatbotSection {
+  background-color: var(--ifm-background-surface-color);
+  box-shadow: var(--ifm-shadow-md-dark);
+}

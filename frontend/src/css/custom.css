@@ -1,0 +1,95 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed to
+ * work well for content-centric websites.
+ */
+
+/* You can override the default Infima variables here. */
+:root {
+  --ifm-color-primary: #2e8555;
+  --ifm-color-primary-dark: #29784c;
+  --ifm-color-primary-darker: #277148;
+  --ifm-color-primary-darkest: #205d3b;
+  --ifm-color-primary-light: #33925d;
+  --ifm-color-primary-lighter: #359962;
+  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* For readability concerns, you should choose a lighter palette in dark mode. */
+[data-theme='dark'] {
+  --ifm-color-primary: #25c2a0;
+  --ifm-color-primary-dark: #21af90;
+  --ifm-color-primary-darker: #1fa588;
+  --ifm-color-primary-darkest: #1a8870;
+  --ifm-color-primary-light: #29d5b0;
+  --ifm-color-primary-lighter: #32d8b4;
+  --ifm-color-primary-lightest: #4fddbf;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+/* Minimalist Adjustments */
+:root {
+  /* Font adjustments */
+  --ifm-font-size-base: 16px;
+  --ifm-h1-font-size: 2.5rem;
+  --ifm-h2-font-size: 2rem;
+  --ifm-h3-font-size: 1.75rem;
+
+  /* Color palette refinement (subtler) */
+  --ifm-color-primary: #3f51b5; /* Deeper blue */
+  --ifm-color-primary-dark: #303f9f;
+  --ifm-color-primary-darker: #283593;
+  --ifm-color-primary-darkest: #1a237e;
+  --ifm-color-primary-light: #6573c3;
+  --ifm-color-primary-lighter: #7986cb;
+  --ifm-color-primary-lightest: #9fa8da;
+
+  /* Remove box shadows for a flatter design */
+  --ifm-global-shadow-lw: none;
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-lg: none;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #9fa8da; /* Lighter primary for dark mode */
+  --ifm-color-primary-dark: #7986cb;
+  --ifm-color-primary-darker: #6573c3;
+  --ifm-color-primary-darkest: #3f51b5;
+  --ifm-color-primary-light: #c5cae9;
+  --ifm-color-primary-lighter: #e8eaf6;
+  --ifm-color-primary-lightest: #ffffff; /* pure white text */
+}
+
+/* General page layout and content */
+.main-wrapper {
+  padding-top: var(--ifm-spacing-vertical);
+  padding-bottom: var(--ifm-spacing-vertical);
+}
+
+.navbar {
+  box-shadow: none; /* Remove navbar shadow */
+  border-bottom: 1px solid var(--ifm-color-emphasis-200); /* Subtle border */
+}
+
+.footer {
+  box-shadow: none;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.hero {
+  padding: 4rem 0; /* Adjust hero section padding */
+}
+
+.card {
+  box-shadow: none; /* Remove card shadows */
+  border: 1px solid var(--ifm-color-emphasis-200); /* Add a subtle border */
+  border-radius: var(--ifm-border-radius); /* Keep consistent border radius */
+}
+
+/* Code block adjustments for cleaner look */
+.theme-code-block {
+  border-radius: var(--ifm-border-radius);
+  box-shadow: none;
+}

@@ -1,55 +1,80 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: none -> 1.0.0
+- List of modified principles: none -> all new principles
+- Added sections: Purpose, Scope, Key Features, Technology Stack, Constraints, Success Criteria
+- Removed sections: none
+- Templates requiring updates:
+  - ⚠ pending: .specify/templates/plan-template.md
+  - ⚠ pending: .specify/templates/spec-template.md
+  - ⚠ pending: .specify/templates/tasks-template.md
+- Follow-up TODOs: none
+-->
+# Physical AI & Humanoid Robotics Constitution
+
+## Purpose
+
+To create a short, clean, professional AI-Native textbook on Physical AI & Humanoid Robotics. The book must serve as a fast, simple, and high-quality learning resource built with a modern Docusaurus UI and a fully integrated free-tier RAG chatbot.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Simplicity
+The content and architecture must be easy to understand and use. We prioritize clarity over complexity.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Accuracy
+All technical content must be correct, verified, and up-to-date. The RAG chatbot must provide answers that are faithful to the source material.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Minimalism
+We will only include features and content that are essential to the learning objectives. The design will be clean and uncluttered.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Fast Builds
+The project must have a fast and efficient build process to enable rapid iteration and deployment.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Free-Tier Architecture
+All services and technologies used must have a robust free tier, ensuring the project is accessible to everyone without cost.
 
-### [PRINCIPLE_6_NAME]
+### VI. RAG Answers ONLY from Book Text
+The retrieval-augmented generation chatbot is strictly forbidden from using external knowledge sources. All answers must be derived exclusively from the textbook's content.
 
+## Scope
 
-[PRINCIPLE__DESCRIPTION]
+The textbook will consist of six short chapters:
+1. Introduction to Physical AI
+2. Basics of Humanoid Robotics
+3. ROS 2 Fundamentals
+4. Digital Twin Simulation (Gazebo + ISAAC)
+5. Vision-Language-Action Systems
+6. Capstone: Simple AI-Robot Pipeline
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Key Features
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- **Docusaurus Textbook:** A modern, responsive, and searchable online book.
+- **RAG Chatbot:** An integrated chatbot for answering questions based on the book's content.
+- **Select-text -> Ask AI:** A feature allowing users to highlight text and ask the chatbot for clarification or more information.
+- **Optional Urdu/Personalize features:** Potential for future expansion to include translations and personalized learning paths.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Technology Stack
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- **Frontend:** Docusaurus, React, TypeScript
+- **Backend:** FastAPI (Python)
+- **Database (Vector Store):** Qdrant
+- **Database (Relational):** Neon (Postgres)
+- **Embeddings:** Lightweight, free-tier friendly models
+
+## Constraints
+
+- **No Heavy GPU Usage:** The entire stack must run efficiently without requiring expensive GPU resources.
+- **Minimal Embeddings:** Use of lightweight embedding models to stay within free-tier limits and ensure fast performance.
+
+## Success Criteria
+
+- **Build Success:** The project builds without errors.
+- **Accurate Chatbot:** The chatbot provides correct and relevant answers based on the book's content.
+- **Clean UI:** The user interface is modern, intuitive, and easy to navigate.
+- **Smooth GitHub Pages Deployment:** The project can be easily and reliably deployed to GitHub Pages.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the guiding document for the project. All contributions must adhere to these principles. Amendments to the constitution require a proposal and approval from the project maintainers.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-06 | **Last Amended**: 2025-12-06

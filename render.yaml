@@ -1,0 +1,38 @@
+# Render Blueprint for AI-Native Textbook RAG Chatbot Backend
+
+# This blueprint defines the deployment of the FastAPI backend service on Render.
+# For Qdrant (vector database) and Neon (PostgreSQL), it is recommended to use their
+# respective managed cloud services, especially their free tiers, for ease of management
+# and better adherence to free-tier limits.
+
+services:
+  # FastAPI Backend Service
+  - type: web
+    name: rag-chatbot-api
+    env: python
+    region: oregon # or choose a region closer to your users
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "uvicorn backend.src.api.main:app --host 0.0.0.0 --port $PORT" # Render sets $PORT env var
+    healthCheckPath: /health
+    autoDeploy: true
+    # Environment variables for the FastAPI app
+    envVars:
+      - key: DATABASE_URL
+        # Value will come from your external Neon (PostgreSQL) connection string.
+        # Example: postgresql://user:password@host:port/database
+        # CONFIGURE THIS IN RENDER DASHBOARD (Environment -> Add Environment Variable)
+        sync: false # Set to true if you are linking to a Render-hosted database
+      - key: QDRANT_HOST
+        # Value will come from your external Qdrant Cloud or managed Qdrant instance URL.
+        # Example: https://<your-qdrant-id>.qdrant.tech
+        # CONFIGURE THIS IN RENDER DASHBOARD
+        sync: false
+      - key: QDRANT_PORT
+        # This might be different for Qdrant Cloud (e.g., 443 for HTTPS)
+        value: 443 # Default HTTPS port for Qdrant Cloud, adjust if self-hosting
+      - key: EMBEDDING_MODEL_NAME
+        value: all-MiniLM-L6-v2 # As per research decision
+      - key: PORT # Render provides this
+        value: 10000 # Default for local dev, Render will override
+    # Scaling settings (ensure free tier compatibility)
+    plan: free # Use 'free' for testing, consider 'starter' for more robust production needs

@@ -1,0 +1,36 @@
+name: Deploy Docusaurus to GitHub Pages
+
+on:
+  push:
+    branches:
+      - master # or main
+
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0 # Not needed if you don't use Docusaurus' "last update time" functionality
+      - uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: cd frontend && npm install
+      - name: Build Docusaurus website
+        run: |
+          cd frontend
+          # Pass environment variables to Docusaurus build
+          # DOCUSAURUS_URL: The full URL of your site (e.g., https://your-github-username.github.io/your-repository-name/)
+          # DOCUSAURUS_BASE_URL: The base URL for your Docusaurus site (e.g., /your-repository-name/)
+          # REACT_APP_API_BASE_URL: The URL of your deployed FastAPI backend
+          DOCUSAURUS_URL=${{ secrets.DOCUSAURUS_URL }} \
+          DOCUSAURUS_BASE_URL=${{ secrets.DOCUSAURUS_BASE_URL }} \
+          REACT_APP_API_BASE_URL=${{ secrets.REACT_APP_API_BASE_URL }} \
+          npm run build
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./frontend/build # The folder that Docusaurus builds to
